@@ -1,0 +1,19 @@
+namespace: app
+
+
+backend:
+  image: sampleapp-backend:v4
+  replicas: 1
+  port: 5000
+
+
+frontend:
+   image:  frontendv1
+   replicas: 1
+   port: 80
+   host: learn.com
+
+
+mongo:
+  image: mongo:6
+  port: 27017
