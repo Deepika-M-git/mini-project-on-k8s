@@ -1,25 +1,37 @@
-import logo from './logo.svg';
-import './App.css';
+import { useEffect, useState } from "react";
 
 function App() {
+  const [tasks, setTasks] = useState([]);
+  const [title, setTitle] = useState("");
+
+  useEffect(() => {
+    fetch("/api/tasks")
+      .then(res => res.json())
+      .then(data => setTasks(data));
+  }, []);
+
+  const addTask = () => {
+    fetch("/api/tasks", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({ title })
+    }).then(() => window.location.reload());
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ padding: 20 }}>
+      <h2>My Tasks</h2>
+      <input value={title} onChange={(e) => setTitle(e.target.value)} />
+      <button onClick={addTask}>Add Task</button>
+
+      <ul>
+        {tasks.map((t, index) => (
+          <li key={index}>{t.title}</li>
+        ))}
+      </ul>
     </div>
   );
 }
 
 export default App;
+
